@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.39.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -10,9 +10,13 @@ build-type:     Simple
 
 library
   exposed-modules:
+      Case
       Impl
+      Seed
       Spec
+      Strategy.Correct
       Strategy.Falsify
+      Strategy.FalsifyBuiltin
       Strategy.FalsifyCBC
       Strategy.FalsifyCBC2
       Strategy.FalsifyCBC3
@@ -78,6 +82,30 @@ executable bst-sampler
       QuickCheck
     , base >=4.7 && <5
     , deepseq
+    , etna-bst
+    , etna-lib
+    , falsify
+    , generic-random
+    , hedgehog
+    , leancheck
+    , smallcheck
+  default-language: Haskell2010
+
+executable bst-serialized
+  main-is: Main.hs
+  other-modules:
+      Paths_etna_bst
+  hs-source-dirs:
+      app/bst-serialized
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      QuickCheck
+    , aeson
+    , base >=4.7 && <5
+    , bytestring
+    , clock
+    , deepseq
+    , directory
     , etna-bst
     , etna-lib
     , falsify
