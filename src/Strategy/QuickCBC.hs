@@ -8,6 +8,7 @@ module Strategy.QuickCBC where
 import Etna.Lib
 import GHC.Generics (Generic)
 import Impl
+import Seed (qcSeeded)
 import Spec
 import Test.QuickCheck hiding (Result)
 
@@ -51,7 +52,7 @@ instance Arbitrary Val where
   shrink (Val n) = Val <$> shrink n
 
 $( mkStrategies
-     [|qcRunArb qcDefaults Naive|]
+     [|qcRunArb (qcSeeded qcDefaults) Naive|]
      [ 'prop_InsertValid,
        'prop_DeleteValid,
        'prop_UnionValid,
@@ -72,4 +73,4 @@ $( mkStrategies
      ]
  )
 
-test_UnionUnionIdem = qcRunArb qcDefaults Naive prop_UnionUnionIdem
+test_UnionUnionIdem = qcRunArb (qcSeeded qcDefaults) Naive prop_UnionUnionIdem

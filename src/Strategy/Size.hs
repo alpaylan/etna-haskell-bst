@@ -5,6 +5,7 @@ module Strategy.Size where
 
 import Etna.Lib
 import Impl
+import Seed (qcSeeded)
 import Spec
 import Test.QuickCheck hiding (Result)
 
@@ -32,7 +33,7 @@ instance Arbitrary Val where
   arbitrary = Val <$> arbitrary
 
 $( mkStrategies
-     [|qcRunArb qcDefaults Correct|]
+     [|qcRunArb (qcSeeded qcDefaults) Correct|]
      [ 'prop_InsertValid,
        'prop_DeleteValid,
        'prop_UnionValid,
@@ -54,4 +55,4 @@ $( mkStrategies
  )
 
 -- TODO: library expects tuple
-test_UnionUnionIdem = qcRunArb qcDefaults Correct prop_UnionUnionIdem
+test_UnionUnionIdem = qcRunArb (qcSeeded qcDefaults) Correct prop_UnionUnionIdem
